@@ -288,20 +288,20 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: "var(--color-primary, var(--ui-primary, #10b981))",
-          hover: "var(--color-primary-hover, var(--ui-primary-hover, #059669))",
-          light: "var(--color-primary-light, #d1fae5)",
-          dark: "var(--color-primary-dark, #065f46)",
+          DEFAULT: "var(--color-primary, var(--ui-primary, #39D353))",
+          hover: "var(--color-primary-hover, var(--ui-primary-hover, #2ecc50))",
+          light: "var(--color-primary-light, #e6fbed)",
+          dark: "var(--color-primary-dark, #1e8e35)",
         },
         secondary: {
-          DEFAULT: "var(--color-secondary, var(--ui-secondary, #0d9488))",
-          hover: "var(--color-secondary-hover, var(--ui-secondary-hover, #0f766e))",
-          light: "var(--color-secondary-light, #ccfbf1)",
+          DEFAULT: "var(--color-secondary, var(--ui-secondary, #00D1C1))",
+          hover: "var(--color-secondary-hover, var(--ui-secondary-hover, #00b8aa))",
+          light: "var(--color-secondary-light, #e0faf7)",
         },
         accent: {
-          DEFAULT: "var(--color-accent, var(--ui-accent, #f59e0b))",
-          hover: "var(--color-accent-hover, var(--ui-accent-hover, #d97706))",
-          light: "var(--color-accent-light, #fef3c7)",
+          DEFAULT: "var(--color-accent, var(--ui-accent, #FF3B2E))",
+          hover: "var(--color-accent-hover, var(--ui-accent-hover, #e0281b))",
+          light: "var(--color-accent-light, #ffeae8)",
         },
         surface: {
           DEFAULT: "var(--color-surface, var(--ui-surface, #ffffff))",
@@ -309,12 +309,12 @@ module.exports = {
           raised: "var(--color-surface-raised, #f1f5f9)",
         },
         muted: {
-          DEFAULT: "var(--color-muted, var(--ui-muted, #71717a))",
-          light: "var(--color-muted-light, #a1a1aa)",
+          DEFAULT: "var(--color-muted, var(--ui-muted, #57677d))",
+          light: "var(--color-muted-light, #8fa2bc)",
         },
-        border: "var(--color-border, var(--ui-border, #e4e4e7))",
-        bg: "var(--color-bg, var(--ui-bg, #fafaf9))",
-        fg: "var(--color-fg, var(--ui-fg, #18181b))",
+        border: "var(--color-border, var(--ui-border, #e2ded4))",
+        bg: "var(--color-bg, var(--ui-bg, #FAF8F4))",
+        fg: "var(--color-fg, var(--ui-fg, #0B1F3B))",
       },
       borderRadius: {
         DEFAULT: "var(--radius, 0.5rem)",

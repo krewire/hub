@@ -76,7 +76,7 @@ func TestRegistrySelfRegistration(t *testing.T) {
 	}
 }
 
-func TestTailwindConfigTemplate_CodeGardenTokens(t *testing.T) {
+func TestTailwindConfigTemplate_BrandTokens(t *testing.T) {
 	tw := &tailwind.Tailwind{}
 	root := t.TempDir()
 	if err := tw.Add(root, "3.4.0"); err != nil {
@@ -89,8 +89,8 @@ func TestTailwindConfigTemplate_CodeGardenTokens(t *testing.T) {
 		t.Fatalf("config file was not created: %v", err)
 	}
 	content := string(data)
-	if !strings.Contains(content, "#10b981") {
-		t.Errorf("expected Code Garden emerald primary (#10b981) in config, got %s", content)
+	if !strings.Contains(content, "#39D353") {
+		t.Errorf("expected Krewire brand green primary (#39D353) in config, got %s", content)
 	}
 	if !strings.Contains(content, "**/*.kiw") {
 		t.Errorf("expected **/*.kiw content glob in config, got %s", content)
