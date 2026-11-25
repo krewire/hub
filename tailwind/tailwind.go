@@ -176,6 +176,47 @@ func (t *Tailwind) Build(root, outDir string) error {
 	return nil
 }
 
+// WatchCommand returns an *exec.Cmd configured to run tailwind in watch mode,
+// or nil if no suitable runner is found or input stylesheet does not exist.
+func (t *Tailwind) WatchCommand(root, outDir string) (*exec.Cmd, error) {
+	relInput := t.resolveInputPath(root)
+	input := filepath.Join(root, filepath.FromSlash(relInput))
+	if _, err := os.Stat(input); err != nil {
+		return nil, fmt.Errorf("tailwind: input file not found: %s", relInput)
+	}
+	output := filepath.Join(outDir, filepath.FromSlash(relInput))
+	if err := os.MkdirAll(filepath.Dir(output), projectDirPerm); err != nil {
+		return nil, fmt.Errorf("tailwind: mkdir: %w", err)
+	}
+
+	candidates := buildCandidateCommands(root, input, output)
+	for _, args := range candidates {
+		bin := args[0]
+		if _, err := exec.LookPath(bin); err != nil && !filepath.IsAbs(bin) && !strings.Contains(bin, "/") {
+			continue
+		}
+		if strings.Contains(bin, "/") {
+			if _, err := os.Stat(filepath.Join(root, bin)); err != nil {
+				continue
+			}
+		}
+
+		// Replace --minify with --watch
+		var watchArgs []string
+		for _, a := range args[1:] {
+			if a != "--minify" {
+				watchArgs = append(watchArgs, a)
+			}
+		}
+		watchArgs = append(watchArgs, "--watch")
+
+		cmd := exec.Command(args[0], watchArgs...)
+		cmd.Dir = root
+		return cmd, nil
+	}
+	return nil, fmt.Errorf("tailwind: no CLI runner available for watch mode")
+}
+
 func buildCandidateCommands(root, input, output string) [][]string {
 	var candidates [][]string
 
@@ -240,16 +281,53 @@ module.exports = {
     "content/**/*.{md,markdown,html}",
     ".krewire/build/**/*.html",
     "**/*.go",
+    "**/*.kiw",
   ],
   darkMode: "class",
   theme: {
     extend: {
       colors: {
-        primary: "var(--color-primary, var(--ui-primary, #39D353))",
-        secondary: "var(--color-secondary, var(--ui-secondary, #00D1C1))",
-        accent: "var(--color-accent, var(--ui-accent, #FF3B2E))",
-        surface: "var(--color-surface, var(--ui-surface, #ffffff))",
-        muted: "var(--color-muted, var(--ui-muted, #57677d))",
+        primary: {
+          DEFAULT: "var(--color-primary, var(--ui-primary, #10b981))",
+          hover: "var(--color-primary-hover, var(--ui-primary-hover, #059669))",
+          light: "var(--color-primary-light, #d1fae5)",
+          dark: "var(--color-primary-dark, #065f46)",
+        },
+        secondary: {
+          DEFAULT: "var(--color-secondary, var(--ui-secondary, #0d9488))",
+          hover: "var(--color-secondary-hover, var(--ui-secondary-hover, #0f766e))",
+          light: "var(--color-secondary-light, #ccfbf1)",
+        },
+        accent: {
+          DEFAULT: "var(--color-accent, var(--ui-accent, #f59e0b))",
+          hover: "var(--color-accent-hover, var(--ui-accent-hover, #d97706))",
+          light: "var(--color-accent-light, #fef3c7)",
+        },
+        surface: {
+          DEFAULT: "var(--color-surface, var(--ui-surface, #ffffff))",
+          alt: "var(--color-surface-alt, var(--ui-surface-alt, #f8fafc))",
+          raised: "var(--color-surface-raised, #f1f5f9)",
+        },
+        muted: {
+          DEFAULT: "var(--color-muted, var(--ui-muted, #71717a))",
+          light: "var(--color-muted-light, #a1a1aa)",
+        },
+        border: "var(--color-border, var(--ui-border, #e4e4e7))",
+        bg: "var(--color-bg, var(--ui-bg, #fafaf9))",
+        fg: "var(--color-fg, var(--ui-fg, #18181b))",
+      },
+      borderRadius: {
+        DEFAULT: "var(--radius, 0.5rem)",
+        lg: "var(--radius-lg, 0.75rem)",
+        xl: "var(--radius-xl, 1rem)",
+        "2xl": "var(--radius-2xl, 1.25rem)",
+      },
+      boxShadow: {
+        sm: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        DEFAULT: "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        md: "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        lg: "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        xl: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
       },
     },
   },

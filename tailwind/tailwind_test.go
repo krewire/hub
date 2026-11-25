@@ -3,6 +3,7 @@ package tailwind_test
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/krewire/hub/plugin"
@@ -72,5 +73,60 @@ func TestRegistrySelfRegistration(t *testing.T) {
 	}
 	if plugin.FindInstaller("twcss") == nil {
 		t.Error("Tailwind must be reachable as an Installer through its alias")
+	}
+}
+
+func TestTailwindConfigTemplate_CodeGardenTokens(t *testing.T) {
+	tw := &tailwind.Tailwind{}
+	root := t.TempDir()
+	if err := tw.Add(root, "3.4.0"); err != nil {
+		// Even if npm install fails in test environment without network/npm,
+		// config file must be created
+	}
+	cfgPath := filepath.Join(root, "tailwind.config.js")
+	data, err := os.ReadFile(cfgPath)
+	if err != nil {
+		t.Fatalf("config file was not created: %v", err)
+	}
+	content := string(data)
+	if !strings.Contains(content, "#10b981") {
+		t.Errorf("expected Code Garden emerald primary (#10b981) in config, got %s", content)
+	}
+	if !strings.Contains(content, "**/*.kiw") {
+		t.Errorf("expected **/*.kiw content glob in config, got %s", content)
+	}
+}
+
+func TestTailwindWatchCommand(t *testing.T) {
+	tw := &tailwind.Tailwind{}
+	root := t.TempDir()
+	outDir := t.TempDir()
+
+	// Without input stylesheet, should return error
+	if _, err := tw.WatchCommand(root, outDir); err == nil {
+		t.Error("expected error when input stylesheet does not exist")
+	}
+
+	// Create input stylesheet
+	if err := os.MkdirAll(filepath.Join(root, "assets"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "assets", "tailwind.css"), []byte("@tailwind base;"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	cmd, err := tw.WatchCommand(root, outDir)
+	// cmd might be found if npx / bun / etc. is in PATH
+	if err == nil && cmd != nil {
+		hasWatch := false
+		for _, arg := range cmd.Args {
+			if arg == "--watch" {
+				hasWatch = true
+				break
+			}
+		}
+		if !hasWatch {
+			t.Errorf("expected --watch in cmd.Args: %v", cmd.Args)
+		}
 	}
 }
