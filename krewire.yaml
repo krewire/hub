@@ -1,0 +1,7 @@
+project:
+  name: "hub"
+  version: "0.1.0"
+  description: "Port & Adapter repository for third-party integrations, database drivers, and frontend compiler adapters"
+
+build:
+  output: "bin"
