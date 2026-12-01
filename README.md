@@ -12,7 +12,7 @@ Krewire Hub is organized as a domain-first **Pure Multi-Module Monorepo** with 9
 
 ```text
 hub/
-├── go.work       # Go workspace linking all hub modules
+├── go.work       # Go workspace linking 9 hub modules and krewire/{errs,orm,version}
 ├── plugin/       # Base Plugin, Installer, and AssetProvider lifecycle contracts & registry
 ├── resolver/     # Package and plugin resolution chain (PluginResolver, GoResolver, NpmResolver)
 ├── redis/        # Pure-Go Redis client (RESP protocol) and cache adapter

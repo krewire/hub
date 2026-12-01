@@ -12,9 +12,9 @@ This repository is the dedicated **Port & Adapter layer** for all external third
 ## Invariant Rules
 
 1. **Port & Adapter Boundary**: All third-party dependencies required by Krewire applications (such as `modernc.org/sqlite`, `pgx`, `mysql`, `redis`) must live here and never in `krewire` foundational monorepo.
-2. **Pure Multi-Module Monorepo**: Each adapter is an independent Go module in its own subfolder with its own `go.mod`. Never add a `go.mod` to the repository root.
+2. **Pure Multi-Module Monorepo**: Each adapter is an independent Go module in its own subfolder with its own `go.mod`. Never add a `go.mod` to the repository root. `go.work` links the 9 local modules with `../krewire/{errs,orm,version}`.
 3. **Pure-Go Compliance**: All adapters must compile with `CGO_ENABLED=0`.
-4. **English Language**: All code, docstrings, and commit messages must be strictly in English.
+4. **English Language**: All code, docstrings, and commit messages must be strictly in English. If the human communicates in Indonesian or another language, reply in their language in chat while keeping stored artifacts in English.
 
 ## Quality Gates
 
