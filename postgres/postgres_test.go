@@ -97,13 +97,17 @@ func getLivePostgresDSN() string {
 	if dsn := os.Getenv("TEST_POSTGRES_DSN"); dsn != "" {
 		return dsn
 	}
+	pw := os.Getenv("POSTGRES_PASSWORD")
+	if pw == "" {
+		return ""
+	}
 	// Check if local krewire-db container is reachable on 127.0.0.1:5432
 	conn, err := net.DialTimeout("tcp", "127.0.0.1:5432", 500*time.Millisecond)
 	if err != nil {
 		return ""
 	}
 	conn.Close()
-	return "postgres://postgres:d51aec7bc227224f060d3a205c6b6816@127.0.0.1:5432/krewire_forge?sslmode=disable"
+	return "postgres://postgres:" + pw + "@127.0.0.1:5432/krewire_forge?sslmode=disable"
 }
 
 func TestPostgres_LiveOperations(t *testing.T) {
